@@ -226,6 +226,12 @@ class ContentGenerationRequest(BaseModel):
     output_format_prompt = models.TextField(help_text="The prompt for the output format", null=True, blank=True)
     output_format_example = models.TextField(help_text="The example of the output format", null=True, blank=True)
 
+    number_of_sections_to_create = models.PositiveSmallIntegerField(
+        null=True,
+        blank=True,
+        help_text="Optional override for how many outline sections to create (excluding introduction/conclusion).",
+    )
+
     status = models.CharField(
       max_length=255,
       choices=ContentGenerationRequestStatus.choices,

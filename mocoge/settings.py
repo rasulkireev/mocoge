@@ -525,22 +525,25 @@ MJML_HTTPSERVERS = [
 
 SHELL_PLUS_IMPORTS = [
     "from django_q.tasks import async_task",
-    "from core.tasks import *",
+    "from apps.core.tasks import *",
 ]
 
 EXA_API_KEY = env("EXA_API_KEY", default="")
 
 SUPPORTED_AI_MODELS = {
-    "OpenAI": {
-        "fast": env("OPENAI_MODEL_FAST", default="gpt-4o-mini"),
+    "openai": {
+        "fast": env("OPENAI_MODEL_FAST", default="gpt-5-nano"),
+        "balanced": env("OPENAI_MODEL_BALANCED", default="gpt-5-mini"),
+        "smart": env("OPENAI_MODEL_SMART", default="gpt-5.1"),
     },
-    "Anthropic": {
-        "smart": env("ANTHROPIC_MODEL_SMART", default="claude-3-5-sonnet-latest"),
+    "anthropic": {
+        "fast": env("ANTHROPIC_MODEL_FAST", default="claude-haiku-4-5"),
+        "balanced": env("ANTHROPIC_MODEL_BALANCED", default="claude-sonnet-4-5"),
+        "smart": env("ANTHROPIC_MODEL_SMART", default="claude-opus-4-5"),
     },
-}
-
-# Default selection for build_model()
-DEFAULT_AI_MODEL = {
-    "provider": env("DEFAULT_AI_PROVIDER", default="OpenAI"),
-    "tier": env("DEFAULT_AI_TIER", default="fast"),
+    "google": {
+        "fast": env("GEMINI_MODEL_FAST", default="gemini-2.5-flash-lite"),
+        "balanced": env("GEMINI_MODEL_BALANCED", default="gemini-2.5-flash"),
+        "smart": env("GEMINI_MODEL_SMART", default="gemini-2.5-pro"),
+    },
 }

@@ -92,6 +92,7 @@ def create_content_generation_request(
     output_format_name: str = BlogPostFormatStyle.SEO,
     output_format_prompt: str | None = None,
     output_format_example: str | None = None,
+    number_of_sections_to_create: int | None = None,
 ):
     from apps.core.models import ContentGenerationRequest, GeneratedPost
 
@@ -106,6 +107,7 @@ def create_content_generation_request(
             output_format_name=output_format_name,
             output_format_prompt=output_format_prompt,
             output_format_example=output_format_example,
+            number_of_sections_to_create=number_of_sections_to_create,
         )
 
         GeneratedPost.objects.create(request=cgr, title="")

@@ -47,6 +47,7 @@ class ContentGenerationRequestIn(Schema):
     output_format_name: str = "SEO"
     output_format_prompt: Optional[str] = None
     output_format_example: Optional[str] = None
+    number_of_sections_to_create: Optional[int] = None
 
 
 class ContentGenerationRequestOut(Schema):

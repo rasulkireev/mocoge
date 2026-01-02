@@ -215,6 +215,9 @@ def create_content_generation_request_endpoint(request: HttpRequest, data: Conte
     if output_format_name not in BlogPostFormatStyle.values:
         raise HttpError(400, "Invalid output_format_name.")
 
+    if data.number_of_sections_to_create is not None and not (1 <= data.number_of_sections_to_create <= 12):
+        raise HttpError(400, "number_of_sections_to_create must be between 1 and 12.")
+
     if output_format_name == BlogPostFormatStyle.CUSTOM and (
         not data.output_format_prompt or not data.output_format_example
     ):
@@ -234,6 +237,7 @@ def create_content_generation_request_endpoint(request: HttpRequest, data: Conte
             output_format_name=output_format_name,
             output_format_prompt=data.output_format_prompt,
             output_format_example=data.output_format_example,
+            number_of_sections_to_create=data.number_of_sections_to_create,
         )
     except Exception as e:
         logger.error(
